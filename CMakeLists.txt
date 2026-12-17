@@ -15,6 +15,19 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
+find_program(CTAGS_EXECUTABLE ctags REQUIRED)
+
+add_custom_target(tags
+    COMMAND ${CTAGS_EXECUTABLE}
+        -R
+        --languages=C
+        -f ${CMAKE_SOURCE_DIR}/tags
+        ${CMAKE_SOURCE_DIR}
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    COMMENT "Generating Ctags index"
+)
+
+
 # Third-Party Libraries
 ###############################################################################
 
@@ -64,6 +77,11 @@ target_link_libraries(
     comic-reader
     PRIVATE
         raylib
+)
+
+add_compile_definitions(
+  _FILE_OFFSET_BITS=64
+  _POSIX_C_SOURCE=200809L
 )
 
 # Output

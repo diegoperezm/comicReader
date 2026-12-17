@@ -10,13 +10,13 @@ main(int argc, char *argv[])
   (void) argv;
 // char cwd[1024]; if(getcwd(cwd, sizeof(cwd))) printf("cwd = %s\n", cwd);
   InitWindow(600, 600, "Comic Reader");
-  SetTargetFPS(30);               
+  SetTargetFPS(30);
 
-  void* image_data;
-  size_t image_size;
-  mz_zip_archive zip_archive = {0};
-  const char* filename = "data/data.zip";
- 
+  void            *image_data;
+  size_t          image_size;
+  mz_zip_archive  zip_archive = {0};
+  const char*     filename = "data/data.zip";
+
   mz_bool status = mz_zip_reader_init_file(&zip_archive,filename,0);
 
   if(!status)
@@ -35,14 +35,14 @@ main(int argc, char *argv[])
 
   for(mz_uint i=0; i < file_count; i++)
   {
-    mz_zip_archive_file_stat  stat; 
+    mz_zip_archive_file_stat  stat;
     if(!mz_zip_reader_file_stat(&zip_archive,i,&stat))
     {
-    	printf("Cannot read file %u\n",i);
-     	continue;
+      printf("Cannot read file %u\n",i);
+      continue;
     }
     printf("Index:    %u\n", stat.m_file_index);
-    printf("Filename: %s\n",stat.m_filename);
+    printf("Filename: %s\n", stat.m_filename);
     printf("Compressed: %llu\n",
 	   (unsigned long long)stat.m_comp_size);
     printf("Original: %llu bytes\n",
@@ -52,11 +52,7 @@ main(int argc, char *argv[])
     printf("\n"); 
 
 // 4. mz_zip_reader_extract_to_mem() or mz_zip_reader_extract_to_heap() 
-   image_data =  mz_zip_reader_extract_to_heap( 
-                  &zip_archive,
-        	  0,
-                  &image_size,
-		  0);
+   image_data =  mz_zip_reader_extract_to_heap(&zip_archive,0,&image_size,0);
   }
 
   if (image_data == NULL)
@@ -82,12 +78,9 @@ main(int argc, char *argv[])
    mz_free(image_data);
    UnloadImage(image);
 
-   while (!WindowShouldClose())    
+   while (!WindowShouldClose())
     {
         // Update
-        //----------------------------------------------------------------------------------
-        // TODO: Update your variables here
-        //----------------------------------------------------------------------------------
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -100,7 +93,7 @@ main(int argc, char *argv[])
     }
 
   UnloadTexture(texture);
-  CloseWindow();                
+  CloseWindow();
 
 // 5. mz_zip_reader_end()
   mz_zip_reader_end(&zip_archive);
